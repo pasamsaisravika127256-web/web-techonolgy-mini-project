@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty Salon</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #d099cb 0%, #efe6ee 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #d1a2cb 0%, #f19fe6 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .services-section {
+            padding: 4rem 0;
+            background-color: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #272526;
+        }
+        
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .booking-section {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .booking-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+        
+        .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+   <div class="container"><a class="navbar-brand" href="#" id="salon-name">Glamour Beauty Salon</a> <span class="navbar-text text-white" id="tagline">Your Beauty, Our Passion</span>
+   </div>
+  </nav>
+  <section class="hero-section">
+   <div class="container">
+    <h1 id="hero-title">Transform Your Look, Elevate Your Confidence</h1>
+    <p id="hero-subtitle">Experience premium beauty services in a relaxing, luxurious environment</p>
+   </div>
+  </section>
+  <section class="services-section" id="services">
+   <div class="container">
+    <h2 class="section-title" id="services-heading">Our Services</h2>
+    <div class="row">
+     <div class="col-md-4">
+      <div class="service-card">
+       <div class="service-icon">
+        
+       </div>
+       <h3>Hair Styling &amp; Coloring</h3>
+       <p>Expert cuts, vibrant colors, and stunning styles tailored to your personality and lifestyle.</p>
+      </div>
+     </div>
+     <div class="col-md-4">
+      <div class="service-card">
+       <div class="service-icon">
+        
+       </div>
+       <h3>Skincare &amp; Facials</h3>
+       <p>Rejuvenating treatments using professional-grade products for glowing, healthy skin.</p>
+      </div>
+     </div>
+     <div class="col-md-4">
+      <div class="service-card">
+       <div class="service-icon">
+        
+       </div>
+       <h3>Nail Care</h3>
+       <p>Luxurious manicures and pedicures with the latest trends in nail art and design.</p>
+      </div>
+     </div>
+     <div class="col-md-4">
+      <div class="service-card">
+       <div class="service-icon">
+        
+       </div>
+       <h3>Makeup Application</h3>
+       <p>Professional makeup for any occasion, from natural looks to glamorous transformations.</p>
+      </div>
+     </div>
+     <div class="col-md-4">
+      <div class="service-card">
+       <div class="service-icon">
+        
+       </div>
+       <h3>Waxing &amp; Hair Removal</h3>
+       <p>Gentle, effective hair removal services for smooth, beautiful skin.</p>
+      </div>
+     </div>
+     <div class="col-md-4">
+      <div class="service-card">
+       <div class="service-icon">
+        
+       </div>
+       <h3>Spa Treatments</h3>
+       <p>Relaxing spa experiences designed to refresh your body and mind.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="booking-section" id="booking">
+   <div class="container">
+    <h2 class="section-title" id="booking-heading">Book Your Appointment</h2>
+    <div class="booking-form">
+     <div class="success-message" id="success-message">
+      Your appointment has been booked successfully! We'll see you soon.
+     </div>
+     <div class="error-message" id="error-message">
+      Unable to book appointment. Please try again.
+     </div>
+     <form id="booking-form">
+      <div class="mb-3"><label for="name" class="form-label">Full Name</label> <input type="text" class="form-control" id="name" required>
+      </div>
+      <div class="mb-3"><label for="email" class="form-label">Email Address</label> <input type="email" class="form-control" id="email" required>
+      </div>
+      <div class="mb-3"><label for="phone" class="form-label">Phone Number</label> <input type="tel" class="form-control" id="phone" required>
+      </div>
+      <div class="mb-3"><label for="service" class="form-label">Select Service</label> <select class="form-select" id="service" required> <option value="">Choose a service...</option> <option value="Hair Styling &amp; Coloring">Hair Styling &amp; Coloring</option> <option value="Skincare &amp; Facials">Skincare &amp; Facials</option> <option value="Nail Care">Nail Care</option> <option value="Makeup Application">Makeup Application</option> <option value="Waxing &amp; Hair Removal">Waxing &amp; Hair Removal</option> <option value="Spa Treatments">Spa Treatments</option> </select>
+      </div>
+      <div class="mb-3"label for="date" class="form-label">Preferred Date</label> <input type="date" class="form-control" id="date" required>
+      </div>
+      <div class="mb-3"><label for="time" class="form-label">Preferred Time</label> <select class="form-select" id="time" required> <option value="">Choose a time...</option> <option value="09:00 AM">09:00 AM</option> <option value="10:00 AM">10:00 AM</option> <option value="11:00 AM">11:00 AM</option> <option value="12:00 PM">12:00 PM</option> <option value="01:00 PM">01:00 PM</option> <option value="02:00 PM">02:00 PM</option> <option value="03:00 PM">03:00 PM</option> <option value="04:00 PM">04:00 PM</option> <option value="05:00 PM">05:00 PM</option> </select>
+      </div><button type="submit" class="btn btn-primary w-100" id="submit-btn"> Book Appointment </button>
+     </form>
+    </div>
+   </div>
+  </section>
+  <footer class="footer">
+   <div class="container">
+    <p id="footer-text">© 2024 Glamour Beauty Salon. Enhancing beauty, building confidence.</p>
+   </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+        const defaultConfig = {
+            salon_name: "Glamour Beauty Salon",
+            tagline: "Your Beauty, Our Passion",
+            hero_title: "Transform Your Look, Elevate Your Confidence",
+            hero_subtitle: "Experience premium beauty services in a relaxing, luxurious environment",
+            services_heading: "Our Services",
+            booking_heading: "Book Your Appointment",
+            footer_text: "© 2024 Glamour Beauty Salon. Enhancing beauty, building confidence.",
+            primary_color: "#667eea",
+            secondary_color: "#764ba2",
+            background_color: "#f8f9fa",
+            text_color: "#333333",
+            card_background: "#ffffff"
+        };
+
+        const dataHandler = {
+            onDataChanged(data) {
+                console.log('Bookings updated:', data.length);
+            }
+        };
+
+        async function initializeApp() {
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig: defaultConfig,
+                    onConfigChange: async (config) => {
+                        document.getElementById('salon-name').textContent = config.salon_name || defaultConfig.salon_name;
+                        document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+                        document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+                        document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+                        document.getElementById('services-heading').textContent = config.services_heading || defaultConfig.services_heading;
+                        document.getElementById('booking-heading').textContent = config.booking_heading || defaultConfig.booking_heading;
+                        document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+
+                        const primaryColor = config.primary_color || defaultConfig.primary_color;
+                        const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+                        const backgroundColor = config.background_color || defaultConfig.background_color;
+                        const textColor = config.text_color || defaultConfig.text_color;
+                        const cardBackground = config.card_background || defaultConfig.card_background;
+
+                        document.querySelector('.navbar').style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+                        document.querySelector('.hero-section').style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+                        document.querySelector('.services-section').style.backgroundColor = backgroundColor;
+                        document.querySelector('.section-title').style.color = textColor;
+                        
+                        const serviceCards = document.querySelectorAll('.service-card');
+                        serviceCards.forEach(card => {
+                            card.style.backgroundColor = cardBackground;
+                        });
+
+                        const serviceTitles = document.querySelectorAll('.service-card h3');
+                        serviceTitles.forEach(title => {
+                            title.style.color = primaryColor;
+                        });
+
+                        document.querySelector('.btn-primary').style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.primary_color || defaultConfig.primary_color,
+                                set: (value) => {
+                                    if (window.elementSdk && window.elementSdk.config) {
+                                        window.elementSdk.config.primary_color = value;
+                                        window.elementSdk.setConfig({ primary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.secondary_color || defaultConfig.secondary_color,
+                                set: (value) => {
+                                    if (window.elementSdk && window.elementSdk.config) {
+                                        window.elementSdk.config.secondary_color = value;
+                                        window.elementSdk.setConfig({ secondary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.background_color || defaultConfig.background_color,
+                                set: (value) => {
+                                    if (window.elementSdk && window.elementSdk.config) {
+                                        window.elementSdk.config.background_color = value;
+                                        window.elementSdk.setConfig({ background_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.text_color || defaultConfig.text_color,
+                                set: (value) => {
+                                    if (window.elementSdk && window.elementSdk.config) {
+                                        window.elementSdk.config.text_color = value;
+                                        window.elementSdk.setConfig({ text_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.card_background || defaultConfig.card_background,
+                                set: (value) => {
+                                    if (window.elementSdk && window.elementSdk.config) {
+                                        window.elementSdk.config.card_background = value;
+                                        window.elementSdk.setConfig({ card_background: value });
+                                    }
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["salon_name", config.salon_name || defaultConfig.salon_name],
+                        ["tagline", config.tagline || defaultConfig.tagline],
+                        ["hero_title", config.hero_title || defaultConfig.hero_title],
+                        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                        ["services_heading", config.services_heading || defaultConfig.services_heading],
+                        ["booking_heading", config.booking_heading || defaultConfig.booking_heading],
+                        ["footer_text", config.footer_text || defaultConfig.footer_text]
+                    ])
+                });
+            }
+    
+
+        document.getElementById('booking-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const successMsg = document.getElementById('success-message');
+            const errorMsg = document.getElementById('error-message');
+            
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>Booking...';
+            
+            const bookingData = {
+                id: Date.now().toString(),
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(bookingData);
+                
+                if (result.isOk) {
+                    successMsg.style.display = 'block';
+                    document.getElementById('booking-form').reset();
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 5000);
+                } else {
+                    errorMsg.style.display = 'block';
+                    setTimeout(() => {
+                        errorMsg.style.display = 'none';
+                    }, 5000);
+                }
+            }
+            
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Book Appointment';
+        });
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+
+        initializeApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99d74c82073af15a',t:'MTc2Mjk2MzgyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
